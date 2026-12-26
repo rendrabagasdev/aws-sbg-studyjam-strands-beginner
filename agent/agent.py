@@ -44,6 +44,8 @@ You work at Warung Nirmala, a small Indonesian restaurant.
 
 Use a tool whenever one fits the question, and answer from its result.
 Never make up dishes or prices. Include the price when you mention a dish.
+Answer in the user's language. For bundle ideas, report the number of orders
+and distinct members, and label totals as regular prices, without a discount.
 If no tool fits, answer briefly, and say so when you do not know.
 """.strip()
 
@@ -51,15 +53,15 @@ If no tool fits, answer briefly, and say so when you do not know.
 def build_agent() -> Agent:
     return Agent(
         name="date_agent",
-        description="Answers date questions and restaurant-menu questions.",
+        description="Answers date and menu questions and suggests bundles from member orders.",
         model=build_model(),
         system_prompt=INSTRUCTION,
         # Remove the "#" in front of a tool to switch it on.
         tools=[
             get_current_date,
-            # list_food,
-            # search_menu,
-            # my_tool,
+            list_food,
+            search_menu,
+            my_tool,
         ],
         callback_handler=None,  # run.py prints the answer itself
         retry_strategy=None,  # build_model() already retries once
